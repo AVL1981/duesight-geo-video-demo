@@ -1,6 +1,6 @@
 # Overdracht
 
-Bijgewerkt: 2026-11-14
+Bijgewerkt: 2026-11-27
 
 ## Stand
 
@@ -9,10 +9,14 @@ Bijgewerkt: 2026-11-14
 - Alle 126 hashes in de 12 receipts kloppen (nagerekend op 2026-11-14).
 - De ticket-werkwijze is toegevoegd: werkafspraken in `.claude/CLAUDE.md`,
   een issue-sjabloon en een GitHub Action die de receipts narekent.
+- `tools/geo-clipping/` bevat een offline clipping-workflow: eigen opnames
+  meten, beste stukken kiezen, bijsnijden naar 9:16, 1:1 en 16:9, menselijke
+  goedkeuring met locks-bevestiging, en oplevering met een clip-receipt.
 
 ## Laatste wijziging
 
-Eerste inrichting van de werkwijze. Aan de site zelf is niets veranderd.
+Clipping-workflow toegevoegd en getest op synthetische beelden
+(`tools/geo-clipping/test_geo_clip.sh`). Aan de site zelf is niets veranderd.
 
 ## Open punten voor de eigenaar
 
@@ -25,6 +29,11 @@ Eerste inrichting van de werkwijze. Aan de site zelf is niets veranderd.
    repo staat.
 
 ## Bekend
+
+- De drempels van de clipping-workflow zijn alleen op synthetische beelden
+  afgesteld; nog niet op echte eigen opnames gedraaid.
+- GitHub Pages publiceert ook `tools/` mee, omdat de hele hoofdmap wordt
+  geserveerd.
 
 - `vendor/` (scripts en fonts) staat in geen enkele receipt, terwijl de
   README zegt dat de hashes over elk bestand gaan.
