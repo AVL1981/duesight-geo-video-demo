@@ -34,7 +34,6 @@ Clipping-workflow toegevoegd en getest op synthetische beelden
   afgesteld; nog niet op echte eigen opnames gedraaid.
 - GitHub Pages publiceert ook `tools/` mee, omdat de hele hoofdmap wordt
   geserveerd.
-
 - `vendor/` (scripts en fonts) staat in geen enkele receipt, terwijl de
   README zegt dat de hashes over elk bestand gaan.
 - Elke receipt waarschuwt dat witte CTA-tekst op de accentkleur de 4,5:1
