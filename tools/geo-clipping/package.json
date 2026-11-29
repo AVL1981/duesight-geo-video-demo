@@ -1,0 +1,10 @@
+{
+  "name": "geo-clipping",
+  "private": true,
+  "description": "Tekst-overlays voor GEO Video-clips via HyperFrames",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "hyperframes": "0.9.106"
+  }
+}

@@ -56,10 +56,59 @@ if "belichting" not in redenen: fail("donker shot niet afgekeurd")
 print(f"OK: keuzes kloppen ({len(kd['kandidaten'])} kandidaten)")
 EOF
 
+zet_tekst() {  # zet_tekst <clip> <titel> <onderschrift>
+  python3 -I - "$T/werk/kandidaten.json" "$1" "$2" "$3" <<'EOF'
+import json, sys
+p, cid, titel, onder = sys.argv[1:5]
+d = json.load(open(p, encoding="utf-8"))
+for k in d["kandidaten"]:
+    if k["id"] == cid:
+        k["tekst"] = {"titel": titel, "onderschrift": onder}
+json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+EOF
+}
+MET_TEKST=0
+if [ -x "$HIER/node_modules/.bin/hyperframes" ]; then
+  MET_TEKST=1
+  # In deze cloudomgeving staat Chromium al klaar; elders kiest HyperFrames zelf.
+  HS=$(ls /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1 || true)
+  [ -n "$HS" ] && export HYPERFRAMES_BROWSER_PATH="$HS"
+  echo "== tekst: verboden claim"
+  zet_tekst c01 "Dronebeelden van ons pand" ""
+  if $TOOL render "$T/werk" 2>/dev/null; then echo "MISLUKT: drone-claim niet geweigerd"; exit 1; fi
+  echo "OK: drone-claim geweigerd"
+  echo "== tekst: HyperFrames-overlay"
+  zet_tekst c01 "Entree aan de Kade" "Eigen opnames, alleen bijgesneden"
+  $TOOL render "$T/werk"
+  python3 -I - "$T/werk" <<'EOF'
+import json, subprocess, sys, pathlib
+import numpy as np
+w = pathlib.Path(sys.argv[1])
+rd = json.loads((w / "render.json").read_text())
+def fail(m): print("MISLUKT:", m); sys.exit(1)
+if not (rd.get("overlay") or {}).get("hyperframes"): fail("HyperFrames-versie niet vastgelegd")
+c = rd["clips"]["c01"]
+if c["tekst"]["titel"] != "Entree aan de Kade": fail("tekst niet vastgelegd")
+def frame(p, t=1.5):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t), "-i", str(p), "-frames:v", "1",
+                          "-vf", "scale=180:320,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.uint8).astype(float)
+met = frame(w / "clips" / "c01_9x16.mp4")
+zonder = frame(w / "overlay" / "c01_9x16" / "clip.mp4")
+verschil = np.abs(met - zonder).mean()
+if verschil < 1.0: fail(f"geen tekst zichtbaar (verschil {verschil:.2f})")
+print(f"OK: tekst staat in de clip (beeldverschil {verschil:.1f}), "
+      f"HyperFrames {rd['overlay']['hyperframes']}")
+EOF
+else
+  echo "== tekst overgeslagen: draai eerst 'npm install' in $HIER"
+fi
+
 echo "== deterministisch"
 cp "$T/werk/render.json" "$T/render1.json"
 $TOOL render "$T/werk" >/dev/null
-cmp "$T/render1.json" "$T/werk/render.json" && echo "OK: tweede render byte-gelijk"
+cmp "$T/render1.json" "$T/werk/render.json" && echo "OK: tweede render byte-gelijk (ook met tekst)"
 
 echo "== poorten"
 if $TOOL oplever "$T/werk" 2>/dev/null; then echo "MISLUKT: oplever zonder goedkeuring"; exit 1; fi
@@ -72,6 +121,10 @@ $TOOL oplever "$T/werk"
 $TOOL controleer "$T/werk/oplevering"
 n=$(ls "$T/werk/oplevering"/*.mp4 | wc -l)
 [ "$n" -eq 4 ] && echo "OK: 4 bestanden opgeleverd (c01 drie formaten, c02 alleen 9x16)"
+if [ "$MET_TEKST" = 1 ]; then
+  grep -q '"titel": "Entree aan de Kade"' "$T/werk/oplevering/clip_receipt.json" \
+    && echo "OK: tekst staat in het clip-receipt" || { echo "MISLUKT: tekst niet in receipt"; exit 1; }
+fi
 
 echo "== gewijzigd na goedkeuring"
 printf 'x' >> "$T/werk/clips/c01_1x1.mp4"
