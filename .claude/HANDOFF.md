@@ -13,22 +13,20 @@ Bijgewerkt: 2026-11-30
 
 ## Laatste wijziging
 
-Ticketronde van acht naar drie keer per dag; open punten bijgewerkt.
+Issue #2: de werkafspraken onder Tickets noemen de tijden van de ronde
+(08:43, 13:43 en 19:43) en de labels `ready` en `bezig`.
 
 ## Open punten
 
-1. PR #3 (issue #2) heeft een conflict in dit bestand en noemt nog de oude
-   tijden. Merge `main` in die branch, houd deze versie en zet de nieuwe
-   tijden in `.claude/CLAUDE.md`.
-2. De verdeler groeit elke ronde en wordt zo duurder. Plan: een vaste sessie
+1. De verdeler groeit elke ronde en wordt zo duurder. Plan: een vaste sessie
    start elke week een nieuwe verdeler, zet de geplande taak om (eerst
    testen) en archiveert de oude. Dat kan alleen vanuit een chat in
    Auto-modus: alleen een sessie in Auto kan een verdeler in Auto starten.
-3. Clipping: eerst de drempels afstellen op echte opnames, dan de stappen
+2. Clipping: eerst de drempels afstellen op echte opnames, dan de stappen
    onder "Volgende stappen" in `tools/geo-clipping/README.md`.
-4. Issue #4 (contrast van de CTA-knop): kiezen tussen donkere knoptekst en
+3. Issue #4 (contrast van de CTA-knop): kiezen tussen donkere knoptekst en
    een donkerder accent per build. Beide vragen een herbouw.
-5. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
+4. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
    en meldt welke herbouw nodig is, omdat de builder niet in deze repo staat.
 
 ## Bekend
