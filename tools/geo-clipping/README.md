@@ -103,3 +103,42 @@ de beoordelaar echt heeft gezien.
 De drempels zijn alleen op die synthetische beelden afgesteld. Draai de tool
 eerst op een echte set eigen opnames en kijk of de afkeuringen kloppen voordat
 je erop vertrouwt.
+
+## Volgende stappen
+
+Uit een vergelijking met andere clipping-tools (november 2026) komen deze
+stappen, de meeste waarde voor de minste moeite eerst:
+
+1. *Drempels op echte opnames.* Zie hierboven; elke keuze van de tool hangt
+   ervan af.
+2. *4:5.* Een formaat van 1080 bij 1350 in `FORMATEN`, voor de feed van
+   Instagram.
+3. *Veilige zones en een lock voor de omgeving.* Bij 9:16 houdt de tekst
+   opzij 71 pixels vrij, terwijl TikTok rechts ongeveer 120 pixels voor zijn
+   knoppen gebruikt. Bij betaalde advertenties op Meta moet de onderste 35
+   procent vrij blijven, en daar staat de tekst nu in. Een extra lock
+   "omgeving en zicht" laat de beoordelaar bevestigen dat de uitsnede geen
+   drukke weg, hoogspanningskabel of buren wegsnijdt en een uitzicht niet
+   dichterbij laat lijken.
+4. *Een stap `reeks`.* Voegt goedgekeurde clips samen tot één video van 15
+   tot 30 seconden, met het sterkste shot vooraan.
+5. *Stabilisatie als keuze.* Met vid.stab in ffmpeg, maar alleen binnen de
+   marge van de uitsnede: `optzoom=0`, `zoom=0` en `crop=black`, en afkeuren
+   zodra er een zwarte rand in beeld komt. Met de standaardinstellingen vult
+   vid.stab randen met beeld van eerdere momenten of zoomt het in, en inzoomen
+   is opschalen. Test eerst of twee runs byte-gelijk blijven.
+
+Bewust niet:
+
+- *Generatief opvullen, AI-upscaling of een andere lucht:* dan staat er beeld
+  in de clip dat niet in de eigen opname zit.
+- *Onderwerpen volgen met YOLO via Ultralytics:* AGPL-licentie, en de
+  modelbestanden komen bij de eerste run van internet.
+- *Q-Align als kwaliteitsscore:* vraagt een zware grafische kaart, en de
+  licentie op GitHub staat alleen niet-commercieel gebruik toe.
+- *DOVER als poort:* de score verschilt per run en de licentie is nog niet
+  opgehelderd. Als advies op de reviewpagina kan het later, met vaste seeds.
+
+De maten voor veilige zones komen uit blogs van leveranciers, niet van de
+platforms zelf. Controleer ze op een echte telefoon voordat je de tekst
+verplaatst.
