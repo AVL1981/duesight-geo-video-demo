@@ -23,7 +23,9 @@ builder in die map heeft geschreven.
   dat het een herbouw vraagt en beschrijf precies welke tekst, kleur of
   afbeelding in de builder-invoer moet veranderen.
 
-Vrij te wijzigen zijn `README.md` en alles onder `.claude/` en `.github/`.
+Vrij te wijzigen zijn `README.md` en alles onder `.claude/`, `.github/` en
+`tools/`. In `tools/geo-clipping/` staat de clipping-workflow voor GEO Video;
+zie de README daar.
 
 De site doet geen externe requests. Voeg geen externe scripts, fonts,
 afbeeldingen of trackers toe.
