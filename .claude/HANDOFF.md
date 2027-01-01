@@ -14,7 +14,7 @@ Bijgewerkt: 2027-01-01
 
 ## Laatste wijziging
 
-`tools/bronnen/` toegevoegd: 17 soorten vragen, 29 bronnen en 154 toetsen.
+`tools/bronnen/` toegevoegd: 17 soorten vragen, 29 bronnen en 157 toetsen.
 Op een pc (Windows) slaagden op 1 januari 2027 alle 29 bronnen.
 
 ## Open punten
@@ -29,8 +29,7 @@ Op een pc (Windows) slaagden op 1 januari 2027 alle 29 bronnen.
    een donkerder accent per build. Beide vragen een herbouw.
 4. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
    en meldt welke herbouw nodig is, omdat de builder niet in deze repo staat.
-5. `tools/bronnen/`: een korter antwoord als optie, want in echte gesprekken was
-   het antwoord langer dan voorheen (mediaan 782 tegen 369 tekens).
+5. `tools/bronnen/`: versie 0.3 met `--kort` (38% korter) op de pc zetten.
 
 ## Bekend
 

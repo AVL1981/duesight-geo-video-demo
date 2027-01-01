@@ -42,7 +42,7 @@ from zoneinfo import ZoneInfo
 import requests
 from requests_cache import CachedSession
 
-VERSIE = "0.2"
+VERSIE = "0.3"
 MAP = Path(os.environ.get("BRONNEN_MAP") or Path.home() / ".cache" / "bronnen")
 AGENT = f"bronnen-python/{VERSIE}"
 MINUUT, UUR, DAG = 60, 3600, 86400
@@ -1609,6 +1609,56 @@ def slank(antwoorden: list[dict]) -> list[dict]:
     return antwoorden
 
 
+def _plat(x) -> str:
+    """Eén waarde als tekst. Vervolgregels beginnen met `| `, zodat een bron geen eigen veld kan nabootsen."""
+    if isinstance(x, bool):
+        return "ja" if x else "nee"
+    if x is None or x == "" or x == [] or x == {}:
+        return "-"
+    if isinstance(x, dict):
+        return "; ".join(f"{k}={_plat(w)}" for k, w in x.items())
+    if isinstance(x, list):
+        return ", ".join(f"({_plat(w)})" if isinstance(w, (dict, list)) else _plat(w) for w in x)
+    regels = ("".join(t if t.isprintable() else " " for t in r).rstrip() for r in str(x).splitlines())
+    return "\n| ".join(r for r in regels if r) or "-"
+
+
+def _tabel(naam: str, rijen: list[dict]) -> list[str]:
+    """Zet records onder elkaar met de kolomnamen één keer. Een kolom die overal gelijk is, staat in de kop."""
+    kolommen = list(dict.fromkeys(k for r in rijen for k in r))
+    cel = [[_plat(r.get(k)).replace("\n| ", " ").replace("|", "/") for k in kolommen] for r in rijen]
+    vast = [len({r[i] for r in cel}) == 1 for i in range(len(kolommen))]
+    los = [i for i, v in enumerate(vast) if not v]
+    kop = f"{naam}: {len(rijen)} rijen"
+    if any(vast):
+        kop += "; overal " + "; ".join(f"{k}={cel[0][i]}" for i, k in enumerate(kolommen) if vast[i])
+    return [kop] + ([" | ".join([""] + [kolommen[i] for i in los]).strip()] +
+                    [" | ".join([""] + [r[i] for i in los]).strip() for r in cel] if los else [])
+
+
+def kortweg(antwoorden: list[dict]) -> str:
+    """Hetzelfde antwoord als gewone tekst voor een taalmodel: zonder kolomnamen en tijden, met elke waarschuwing."""
+    regels = []
+    for x in antwoorden:
+        regels.append(f"# {_plat(x['vraag'])} -> {x['status']}, {'zeker' if x['zeker'] else 'niet zeker'}")
+        if x.get("reden"):
+            regels.append("reden: " + _plat(x["reden"]))
+        for b in x.get("bronnen", []):
+            extra = ["verouderd"] * bool(b.get("verouderd")) + ["bron niet getest op deze computer"] * bool(b.get("ongetest"))
+            datum = b.get("bron_datum") or (b.get("opgehaald_op") if b.get("uit_cache") else None)
+            regels.append(f"[{b['bron']}] " + ", ".join([b["status"]] + extra + ([f"stand {_plat(datum)}"] if datum else [])) +
+                          (f" {_plat(b['url'])}" if b.get("url") else ""))
+            for k, w in b.get("velden", {}).items():
+                if isinstance(w, list) and len(w) > 1 and all(isinstance(r, dict) for r in w):
+                    regels += _tabel(k, w)
+                else:
+                    regels.append(f"{k}: {_plat(w)}")
+            for k in ("reden", "ontbreekt", "let_op"):
+                if b.get(k):
+                    regels.append(f"{k}: " + (_plat(b[k]) if isinstance(b[k], str) else "; ".join(_plat(r) for r in b[k])))
+    return "\n".join(regels)
+
+
 def zelftest() -> list[dict]:
     """Stel elke bron een vraag met een bekend antwoord en bewaar de uitslag. Gebruikt geen oude cache."""
     stand = _zelftest_stand()
@@ -1668,7 +1718,9 @@ def main() -> int:
     p.add_argument("vraag", nargs="+", help='soort:waarde, of: soorten, ververs, zelftest; met spatie tussen aanhalingstekens')
     p.add_argument("--tijd", type=float, default=10, help="tijdslimiet in seconden voor alle vragen samen")
     p.add_argument("--mooi", action="store_true", help="met inspringing en accenten, voor mensen")
-    p.add_argument("--alles", action="store_true", help="laat ook lege velden en kolomnamen zien")
+    vorm = p.add_mutually_exclusive_group()
+    vorm.add_argument("--kort", action="store_true", help="gewone tekst in plaats van JSON; het kortst voor een taalmodel")
+    vorm.add_argument("--alles", action="store_true", help="laat ook lege velden en kolomnamen zien")
     o = p.parse_args()
     if not 0 < o.tijd <= 600:
         p.error("--tijd moet tussen 0 en 600 seconden liggen")
@@ -1694,6 +1746,11 @@ def main() -> int:
         uit = vraag(o.vraag, o.tijd)
         logboek(uit)
         code = 2 if all(x["status"] == "foute_invoer" for x in uit) else 0
+        if o.kort:
+            tekst = kortweg(uit)
+            print(tekst if o.mooi else tekst.encode("ascii", "backslashreplace").decode())
+            sys.stdout.flush()
+            return code
         uit = uit if o.alles else slank(uit)
     # Zonder --mooi alleen ASCII: Windows PowerShell leest andere tekens vaak verkeerd in.
     print(json.dumps(uit, ensure_ascii=not o.mooi, indent=1 if o.mooi else None))

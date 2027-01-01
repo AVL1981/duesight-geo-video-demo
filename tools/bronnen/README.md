@@ -26,6 +26,10 @@ Zet een vraag met een spatie tussen aanhalingstekens. Alle vragen lopen
 tegelijk, met samen hooguit tien seconden (`--tijd`). Met `--mooi` is de
 uitvoer voor mensen leesbaar.
 
+Laat je een taalmodel het antwoord lezen, gebruik dan `--kort`. Dat geeft
+gewone tekst met dezelfde waarden, waarschuwingen en bronadressen, maar zonder
+veldnamen van de bron en tijden. Op zestien proefvragen was dat 38% korter.
+
 | Soort | Bronnen |
 |---|---|
 | `cve` | CVE-lijst, CISA-lijst met bewezen misbruik, EPSS |

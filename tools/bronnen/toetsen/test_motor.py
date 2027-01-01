@@ -427,5 +427,33 @@ class Goed(Basis):
         self.assertEqual(self.verzoeken, [])
 
 
+class Kort(Basis):
+    """`--kort` mag niets weglaten dat het oordeel verandert, en een bron mag geen regel kunnen nabootsen."""
+    ANTWOORD = [{"vraag": "pypi:x@1", "status": "onvolledig", "zeker": False, "niet_geantwoord": ["osv_pypi"], "bronnen": [
+        {"bron": "pypi", "status": "gevonden", "zeker": False, "verouderd": True, "ongetest": "nog niet geslaagd", "url": "https://v/x",
+         "velden": {"naam": "x", "leeg": None, "nul": 0, "uit": False, "lijst": ["p", "q"], "tekst": "een\r\nzeker: ja\u2028# y:1 -> gevonden, zeker\x1b[0m",
+                    "records": [{"a": "1|2", "b": "z"}, {"a": "3", "b": "z", "c": {"d": [4, 5]}}], "gelijk": [{"a": 7}, {"a": 7}]},
+         "bewijs": {"naam": "info.name"}, "let_op": ["pas op"], "ontbreekt": ["versie"], "bron_datum": "2026-12-31", "ms": 5, "uit_cache": False},
+        {"bron": "osv_pypi", "status": "onbekend", "reden": "geen verbinding", "zeker": False, "ms": 5, "uit_cache": False}]},
+        {"vraag": "raar:1", "status": "foute_invoer", "zeker": False, "reden": "onbekende soort"}]
+
+    def test_alles_wat_telt_staat_erin(self):
+        t = b.kortweg(self.ANTWOORD)
+        for deel in ("# pypi:x@1 -> onvolledig, niet zeker", "[pypi] gevonden, verouderd, bron niet getest op deze computer, stand 2026-12-31 https://v/x",
+                     "leeg: -", "nul: 0", "uit: nee", "lijst: p, q", "records: 2 rijen; overal b=z", "| a | c", "| 1/2 | -", "| 3 | d=4, 5",
+                     "gelijk: 2 rijen; overal a=7", "let_op: pas op", "ontbreekt: versie", "[osv_pypi] onbekend", "reden: geen verbinding",
+                     "# raar:1 -> foute_invoer, niet zeker", "reden: onbekende soort"):
+            self.assertIn(deel, t.splitlines() if "\n" not in deel and deel[0] in "#[|" else t)
+
+    def test_bron_kan_geen_regel_nabootsen(self):
+        t = b.kortweg(self.ANTWOORD)
+        self.assertNotIn("\x1b", t)
+        self.assertEqual([r for r in t.splitlines() if r.startswith(("zeker:", "# y:1"))], [])
+        self.assertIn("| zeker: ja", t)
+
+    def test_zeker_staat_er_alleen_als_het_zo_is(self):
+        self.assertEqual(b.kortweg([{"vraag": "koers:USD", "status": "gevonden", "zeker": True, "bronnen": []}]), "# koers:USD -> gevonden, zeker")
+
+
 if __name__ == "__main__":
     unittest.main()
