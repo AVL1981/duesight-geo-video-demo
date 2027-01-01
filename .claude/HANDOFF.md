@@ -15,7 +15,7 @@ Bijgewerkt: 2027-01-01
 ## Laatste wijziging
 
 `tools/bronnen/` toegevoegd: 17 soorten vragen, 29 bronnen en 154 toetsen.
-In de cloud zijn 12 bronnen echt getest; de rest blokkeert het netwerk daar.
+Op een pc (Windows) slaagden op 1 januari 2027 alle 29 bronnen.
 
 ## Open punten
 
@@ -29,8 +29,8 @@ In de cloud zijn 12 bronnen echt getest; de rest blokkeert het netwerk daar.
    een donkerder accent per build. Beide vragen een herbouw.
 4. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
    en meldt welke herbouw nodig is, omdat de builder niet in deze repo staat.
-
-5. `tools/bronnen/`: op een pc `ververs` en daarna `zelftest` draaien.
+5. `tools/bronnen/`: een korter antwoord als optie, want in echte gesprekken was
+   het antwoord langer dan voorheen (mediaan 782 tegen 369 tekens).
 
 ## Bekend
 
