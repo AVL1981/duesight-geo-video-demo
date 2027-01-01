@@ -1,6 +1,6 @@
 # Overdracht
 
-Bijgewerkt: 2026-11-30
+Bijgewerkt: 2027-01-01
 
 ## Stand
 
@@ -10,11 +10,12 @@ Bijgewerkt: 2026-11-30
   08:43, 13:43 en 19:43 Nederlandse tijd naar issues met `ready`.
 - `tools/geo-clipping/`: offline clipping van eigen opnames naar 9:16, 1:1
   en 16:9, met tekst via HyperFrames, goedkeuring en een clip-receipt.
+- `tools/bronnen/`: zoekt feiten op in openbare bronnen, zonder taalmodel.
 
 ## Laatste wijziging
 
-Issue #2: de werkafspraken onder Tickets noemen de tijden van de ronde
-(08:43, 13:43 en 19:43) en de labels `ready` en `bezig`.
+`tools/bronnen/` toegevoegd: 17 soorten vragen, 29 bronnen en 154 toetsen.
+In de cloud zijn 12 bronnen echt getest; de rest blokkeert het netwerk daar.
 
 ## Open punten
 
@@ -28,6 +29,9 @@ Issue #2: de werkafspraken onder Tickets noemen de tijden van de ronde
    een donkerder accent per build. Beide vragen een herbouw.
 4. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
    en meldt welke herbouw nodig is, omdat de builder niet in deze repo staat.
+
+5. `tools/bronnen/`: op een pc `ververs` en `zelftest` draaien. Alleen bronnen
+   die daar slagen, tellen als zeker.
 
 ## Bekend
 
