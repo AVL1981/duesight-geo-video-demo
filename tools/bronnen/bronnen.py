@@ -42,7 +42,7 @@ from zoneinfo import ZoneInfo
 import requests
 from requests_cache import CachedSession
 
-VERSIE = "0.3"
+VERSIE = "0.3.1"
 MAP = Path(os.environ.get("BRONNEN_MAP") or Path.home() / ".cache" / "bronnen")
 AGENT = f"bronnen-python/{VERSIE}"
 MINUUT, UUR, DAG = 60, 3600, 86400
@@ -1644,7 +1644,7 @@ def kortweg(antwoorden: list[dict]) -> str:
         if x.get("reden"):
             regels.append("reden: " + _plat(x["reden"]))
         for b in x.get("bronnen", []):
-            extra = ["verouderd"] * bool(b.get("verouderd")) + ["bron niet getest op deze computer"] * bool(b.get("ongetest"))
+            extra = ["niet zeker"] * (not b.get("zeker")) + ["verouderd"] * bool(b.get("verouderd")) + ["bron niet getest op deze computer"] * bool(b.get("ongetest"))
             datum = b.get("bron_datum") or (b.get("opgehaald_op") if b.get("uit_cache") else None)
             regels.append(f"[{b['bron']}] " + ", ".join([b["status"]] + extra + ([f"stand {_plat(datum)}"] if datum else [])) +
                           (f" {_plat(b['url'])}" if b.get("url") else ""))

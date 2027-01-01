@@ -439,9 +439,9 @@ class Kort(Basis):
 
     def test_alles_wat_telt_staat_erin(self):
         t = b.kortweg(self.ANTWOORD)
-        for deel in ("# pypi:x@1 -> onvolledig, niet zeker", "[pypi] gevonden, verouderd, bron niet getest op deze computer, stand 2026-12-31 https://v/x",
+        for deel in ("# pypi:x@1 -> onvolledig, niet zeker", "[pypi] gevonden, niet zeker, verouderd, bron niet getest op deze computer, stand 2026-12-31 https://v/x",
                      "leeg: -", "nul: 0", "uit: nee", "lijst: p, q", "records: 2 rijen; overal b=z", "| a | c", "| 1/2 | -", "| 3 | d=4, 5",
-                     "gelijk: 2 rijen; overal a=7", "let_op: pas op", "ontbreekt: versie", "[osv_pypi] onbekend", "reden: geen verbinding",
+                     "gelijk: 2 rijen; overal a=7", "let_op: pas op", "ontbreekt: versie", "[osv_pypi] onbekend, niet zeker", "reden: geen verbinding",
                      "# raar:1 -> foute_invoer, niet zeker", "reden: onbekende soort"):
             self.assertIn(deel, t.splitlines() if "\n" not in deel and deel[0] in "#[|" else t)
 

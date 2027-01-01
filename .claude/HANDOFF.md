@@ -29,8 +29,8 @@ Op een pc (Windows) slaagden op 1 januari 2027 alle 29 bronnen.
    een donkerder accent per build. Beide vragen een herbouw.
 4. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
    en meldt welke herbouw nodig is, omdat de builder niet in deze repo staat.
-5. `tools/bronnen/`: op de pc draait inmiddels 0.3.1, hier staat 0.3. Haal de
-   aanpassing van de pc terug voordat hier iets aan het programma verandert.
+5. `tools/bronnen/` 0.3.1 is hier nagemaakt naar de versie op de pc: zelfde
+   bedoeling ("niet zeker" per bron), niet hetzelfde bestand. De pc is leidend.
 
 ## Bekend
 
