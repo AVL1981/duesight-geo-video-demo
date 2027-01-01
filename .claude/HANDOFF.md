@@ -30,8 +30,7 @@ In de cloud zijn 12 bronnen echt getest; de rest blokkeert het netwerk daar.
 4. Beslissen hoe tickets over site-inhoud lopen. Nu voert Claude ze niet uit
    en meldt welke herbouw nodig is, omdat de builder niet in deze repo staat.
 
-5. `tools/bronnen/`: op een pc `ververs` en `zelftest` draaien. Alleen bronnen
-   die daar slagen, tellen als zeker.
+5. `tools/bronnen/`: op een pc `ververs` en daarna `zelftest` draaien.
 
 ## Bekend
 
